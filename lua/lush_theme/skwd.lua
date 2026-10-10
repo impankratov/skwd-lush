@@ -124,8 +124,8 @@ local theme = lush(function(injected_functions)
     CursorColumn { bg = surface_hi },                                      -- Screen-column at the cursor, when 'cursorcolumn' is set.
     CursorLine { bg = surface_hi },                                        -- Screen-line at the cursor, when 'cursorline' is set.  Low-priority if foreground (ctermfg OR guifg) is not set.
     Directory { bg = "NONE", fg = secondary },                             -- directory names (and other special names in listings)
-    DiffAdd { bg = primary, fg = surface },                                -- diff mode: Added line |diff.txt|
-    DiffChange { bg = secondary.mix(surface, 50), fg = fg },               -- diff mode: Changed line |diff.txt|
+    DiffAdd { bg = tertiary.mix(surface, 40), fg = fg },                   -- diff mode: Added line |diff.txt|
+    DiffChange { bg = tertiary.mix(surface, 70), fg = fg },                -- diff mode: Changed line |diff.txt|
     DiffDelete { bg = "NONE", fg = error },                                -- diff mode: Deleted line |diff.txt|
     DiffText { DiffAdd },                                                  -- diff mode: Changed text within a changed line |diff.txt|
     DiffTextAdd { DiffAdd },                                               -- diff mode: Added text within a changed line |diff.txt|
