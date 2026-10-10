@@ -41,12 +41,12 @@ local fg = C(15)
 
 return {
 	normal = {
-		a = { fg = surface, bg = primary, gui = 'bold' },
+		a = { fg = surface, bg = secondary, gui = 'bold' },
 		b = { fg = fg, bg = surface_hi },
 		c = { fg = muted, bg = surface },
 	},
 	insert = { a = { fg = surface, bg = tertiary, gui = 'bold' } },
-	visual = { a = { fg = surface, bg = secondary, gui = 'bold' } },
+	visual = { a = { fg = surface, bg = primary, gui = 'bold' } },
 	replace = { a = { fg = surface, bg = error, gui = 'bold' } },
 	inactive = {
 		a = { fg = muted, bg = surface },

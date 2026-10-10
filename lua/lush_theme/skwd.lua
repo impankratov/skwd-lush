@@ -240,7 +240,7 @@ local theme = lush(function(injected_functions)
     BlinkCmpSource { CmpItemMenu },
 
     -- Lualine
-    LualineNormalA { bg = primary, fg = surface, gui = "bold" },
+    LualineNormalA { bg = secondary, fg = surface, gui = "bold" },
     LualineNormalB { bg = surface_hi, fg = fg },
     LualineNormalC { bg = surface, fg = muted },
 
@@ -249,7 +249,7 @@ local theme = lush(function(injected_functions)
     LualineInactiveC { LualineInactiveA },
 
     LualineInsertA { bg = tertiary, fg = surface, gui = "bold" },
-    LualineVisualA { bg = secondary, fg = surface, gui = "bold" },
+    LualineVisualA { bg = primary, fg = surface, gui = "bold" },
     LualineReplaceA { bg = error, fg = surface, gui = "bold" },
 
     -- Telescope
