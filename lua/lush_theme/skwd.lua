@@ -324,6 +324,8 @@ local theme = lush(function(injected_functions)
 
     RenderMarkdownCode { ColorColumn, bg = "NONE" },
     RenderMarkdownCodeInfo { RenderMarkdownCode },
+    RenderMarkdownTableHead { fg = secondary },                            -- table header/delimiter/top border
+    RenderMarkdownTableRow { fg = secondary_2 },                           -- table body/bottom border; same slate hue as header, slightly dimmer
   }
 end)
 
