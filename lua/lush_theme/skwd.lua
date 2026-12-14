@@ -178,7 +178,7 @@ local theme = lush(function(injected_functions)
     WinBarNC { },                                                          -- Window bar of not-current windows
 
     FloatTitle { NormalFloat, fg = primary, gui = "bold" },                -- nvim.dressing rename pop-up title https://github.com/stevearc/dressing.nvim/issues/42
-    FloatBorder { NormalFloat, fg = muted },                               -- nvim.dressing rename pop-up border
+    FloatBorder { NormalFloat, fg = secondary_2 },                         -- floating window borders (TelescopeBorder / SnacksInputBorder inherit)
 
     Comment { bg = "NONE", fg = comment, gui = "italic" },                   -- Any comment
 
@@ -220,6 +220,7 @@ local theme = lush(function(injected_functions)
     sym"@text.title"        { Title },
     sym"@text.uri"          { Underlined, fg = primary },
     sym"@text.todo"         { Todo },
+    sym"@punctuation.special.markdown" { fg = secondary_2 },               -- thematic break (---); CodeCompanionChatSeparator links here
 
     diffRemoved { fg = error },                                            -- Special
     diffChanged { fg = secondary },                                        -- PreProc
@@ -326,6 +327,7 @@ local theme = lush(function(injected_functions)
     RenderMarkdownCodeInfo { RenderMarkdownCode },
     RenderMarkdownTableHead { fg = secondary },                            -- table header/delimiter/top border
     RenderMarkdownTableRow { fg = secondary_2 },                           -- table body/bottom border; same slate hue as header, slightly dimmer
+    RenderMarkdownDash { RenderMarkdownTableRow },                         -- thematic break (---)
   }
 end)
 
