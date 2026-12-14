@@ -155,8 +155,8 @@ local theme = lush(function(injected_functions)
     PmenuThumb { bg = muted, fg = "NONE" },                                -- Popup menu: Thumb of the scrollbar.
     Question { bg = "NONE", fg = primary, gui = "bold" },                  -- |hit-enter| prompt and yes/no questions
     QuickFixLine { bg = surface_hi, fg = fg },                             -- Current |quickfix| item in the quickfix window. Combined with |hl-CursorLine| when the cursor is there.
-    Search { bg = primary, fg = surface },                                 -- Last search pattern highlighting (see 'hlsearch').  Also used for similar items that need to stand out.
-    CurSearch { bg = primary, fg = surface },                              -- Last search pattern highlighting (see 'hlsearch').  Also used for similar items that need to stand out.
+    Search { bg = tertiary_f, fg = surface },                              -- Last search pattern highlighting; pink to stand apart from blue visual/cursor
+    CurSearch { Search },                                                  -- Current search match; kept in sync with Search
     SnippetTabStop { bg = surface, fg = fg },                              -- Tabstops in snippets
     SpecialKey { bg = "NONE", fg = comment, gui = "italic" },                -- Unprintable characters: text displayed differently from what it really is.  But not 'listchars' whitespace. |hl-Whitespace|
     SpellBad { bg = "NONE", fg = "NONE", gui = "undercurl" },              -- Word that is not recognized by the spellchecker. |spell| Combined with the highlighting used otherwise.
@@ -169,7 +169,7 @@ local theme = lush(function(injected_functions)
     TabLineFill { bg = "NONE" },                                           -- tab pages line, where there are no labels
     TabLineSel { StatusLine },                                             -- tab pages line, active tab page label
     Title { bg = "NONE", fg = primary, gui = "bold" },                     -- titles for output from ":set all", ":autocmd" etc.
-    Visual { bg = primary, fg = surface },                                 -- Visual mode selection
+    Visual { bg = primary_d, fg = surface },                               -- Visual mode selection; medium blue below Cursor
     VisualNOS { QuickFixLine },                                            -- Visual mode selection when vim is "Not Owning the Selection".
     WarningMsg { bg = "NONE", fg = tertiary_f, gui = "bold" },             -- warning messages
     Whitespace { bg = "NONE", fg = surface.lighten(16), ctermbg = none },   -- listchars whitespace; also IBL inherits this for its indent guides (ibl setup_builtin_hl_groups) — keep in sync with EndOfBuffer/Winseparator
