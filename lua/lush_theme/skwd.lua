@@ -330,8 +330,10 @@ local theme = lush(function(injected_functions)
     MCPHubDiffDelete { DiffDelete },
     MCPHubDiffChange { DiffChange },
 
-    RenderMarkdownCode { ColorColumn, bg = "NONE" },
-    RenderMarkdownCodeInfo { RenderMarkdownCode },
+    RenderMarkdownCode { bg = surface },                                    -- solid block panel (surface = Ghostty bg)
+    RenderMarkdownCodeBorder { bg = surface },                              -- solid top/bottom code block border bars
+    RenderMarkdownCodeInfo { bg = surface, fg = muted },                    -- readable language label on the border bar
+    RenderMarkdownCodeInline { ColorColumn },                              -- subtle surface_hi chip for inline `code`, surface panel for blocks
     RenderMarkdownTableHead { fg = secondary },                            -- table header/delimiter/top border
     RenderMarkdownTableRow { fg = secondary_2 },                           -- table body/bottom border; same slate hue as header, slightly dimmer
     RenderMarkdownDash { RenderMarkdownTableRow },                         -- thematic break (---)
