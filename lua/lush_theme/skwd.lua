@@ -222,9 +222,16 @@ local theme = lush(function(injected_functions)
     sym"@text.todo"         { Todo },
     sym"@punctuation.special.markdown" { fg = secondary_2 },               -- thematic break (---); CodeCompanionChatSeparator links here
 
-    diffRemoved { fg = error },                                            -- Special
-    diffChanged { fg = secondary },                                        -- PreProc
-    diffAdded { fg = primary },                                            -- Identifier
+    diffRemoved { bg = error.mix(surface, 88), fg = error },               -- Special
+    diffChanged { bg = secondary.mix(surface, 88), fg = secondary },       -- PreProc
+    diffAdded   { bg = primary.mix(surface, 88), fg = primary },           -- Identifier
+
+    Added   { diffAdded },                                                 -- treesitter diff fallback: @diff.plus
+    Removed { diffRemoved },                                               -- treesitter diff fallback: @diff.minus
+    Changed { diffChanged },                                               -- treesitter diff fallback: @diff.delta
+    sym"@diff.plus"  { diffAdded },
+    sym"@diff.minus" { diffRemoved },
+    sym"@diff.delta"  { diffChanged },
 
     -- nvim-cmp
     CmpItemAbbrMatch { fg = primary, gui = "bold" },
